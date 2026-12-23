@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Compare weighted and unweighted shares and check how much each group changes your benchmark. Includes real LinkedIn ad format counts and local spreadsheet analysis.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Mix Check · Maestro</title>
+<link rel="stylesheet" href="style.css">
+<script src="stats.js" defer></script><script src="examples.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header><strong>Maestro <span>/</span> Mix Check</strong><a href="https://github.com/timkeeeeeen/maestro-mix-check/discussions">Ask a question ↗</a></header>
+<main>
+<div class="intro"><p class="tag">Benchmark analysis</p>
+<h1>Which group moves the average?</h1>
+<p>Remove one group at a time to see how much it changes the overall percentage.</p></div>
+<div class="toolbar"><label>Try a LinkedIn ad format <select id="example"><option>Document</option><option>Video</option><option>Single image</option><option>Carousel</option></select></label>
+<button id="custom" type="button">Use my data</button></div>
+<p id="source">December 20, 2026 · Counts from <a href="https://maestrogtm.com/linkedin-ad-format-study/">Maestro’s LinkedIn ad format study</a>. These records describe format frequency. They contain no spend or conversion data.</p>
+<section id="input" hidden>
+<h2>Paste three columns</h2>
+<label for="sheet">Group name, matching count, total count</label>
+<p>Copy 2–500 rows from a spreadsheet without the header. Use distinct groups with no overlap. For example, enter each channel’s name, qualified leads, and total leads. Only use aggregate counts.</p>
+<textarea id="sheet" rows="5" wrap="off" autocomplete="off" spellcheck="false" aria-describedby="privacy"></textarea>
+<p id="privacy">Calculations run in this tab. Mix Check never sends or stores your rows. Downloaded files stay on your device.</p>
+<div class="controls"><button id="run">Calculate</button><button class="quiet" id="sample">Load sample</button><button class="quiet" id="clear">Clear</button></div>
+</section>
+<p id="error" role="alert" hidden></p>
+<section id="results" hidden>
+<div id="metrics" aria-live="polite">
+<div><h2 id="totalLabel">Overall share</h2><strong id="overall"></strong><small id="counts"></small></div>
+<div><h2>Equal group weights</h2><strong id="mean"></strong><small id="scope"></small></div>
+<div><h2>Largest shift</h2><strong id="impact"></strong><small id="largest"></small></div>
+</div>
+<p class="takeaway" id="summary"></p>
+<div class="heading"><h2>What changes if you leave one group out?</h2><button class="quiet" id="save">Download CSV ↓</button></div>
+<p class="note">The bars show the change in percentage points (pp). Each row starts with the full sample.</p>
+<div id="chart"></div>
+</section>
+<details><summary>How to read the results</summary>
+<p>The overall share divides all matches by all records. A group with 500 records has five times the weight of a group with 100. The equal-weight average gives each group the same vote. Choose the one that answers your question.</p>
+<p>For each row, subtract the group’s matches and total from the full counts, divide the two remaining numbers, then compare that share with the full sample. A positive change means the overall share rises when you leave that group out. Results use unrounded counts. Small differences may round to zero.</p>
+<p>Check whether the largest group belongs in the population you want to describe. A large shift alone is no reason to exclude it. These are descriptive comparisons. They do not measure statistical significance or causation.</p>
+</details>
+</main>
+<footer>Mix Check · <a href="https://github.com/timkeeeeeen/maestro-mix-check">Source code and tests</a></footer>
+</body></html>
